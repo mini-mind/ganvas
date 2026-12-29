@@ -103,6 +103,7 @@ function tplRPG村() {
       { id: 't-zhou', kind: 'npc', x: 5, y: 7, cardId: 'laozhou', name: '村长老周', text: '年轻人，出去历练之前，先去铁匠铺备把趁手的家伙。' },
       { id: 't-shi', kind: 'npc', x: 14, y: 7, cardId: 'ashi', name: '铁匠阿石', text: '剑磨好了——记住，装备是死的，人才是活的。' },
       { id: 't-sign', kind: 'sign', x: 9, y: 6, name: '路牌', text: '北：竹林与夜峰。南：雨夜镇。别在泉水里洗澡。' },
+      { id: 't-magic', kind: 'vfx', x: 8, y: 5, name: '魔法阵' },
     ],
   }
   return { schemaId: 'pixelrpg', title: '像素 RPG · 试炼之村', cards, level }

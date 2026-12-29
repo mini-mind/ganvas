@@ -141,6 +141,10 @@ export function reducer(state, a) {
       }
     case 'closeCandidates':
       return { ...state, candidates: null }
+    case 'patchLevel':
+      return { ...state, game: { ...state.game, level: { ...state.game.level, ...a.patch } } }
+    case 'patchGame':
+      return { ...state, game: { ...state.game, ...a.patch } }
     case 'patchTrigger':
       return {
         ...state,

@@ -426,3 +426,43 @@ select.name-plate { background: var(--panel2); outline: none; }
 .rpg-hint { font-size: 12px; color: var(--sub); }
 
 .rpg-preview-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #8ec5e8 0%, #79ad5e 46%, #5d9a4c 100%); }
+
+/* ===== 素材测试节点：动作表 / VFX / 参考图 ===== */
+.rpg-player { cursor: pointer; }
+.rpg-vfx { cursor: pointer; z-index: 2; }
+.rpg-ref-btn {
+  position: absolute; top: 10px; right: 10px; z-index: 6;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font-size: 12px;
+}
+.rpg-ref-btn:hover { border-color: var(--accent); }
+.sheet-modal { width: 460px; max-width: 94vw; }
+.sheet-preview-row {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; margin: 10px 0; text-align: center; min-height: 60px;
+}
+.sheet-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+.sheet-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--sub); }
+.sheet-fields select, .sheet-fields input {
+  background: var(--bg); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 4px 6px; font-size: 13px; outline: none; width: 100%;
+}
+.sheet-try { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 12px; }
+.ref-panel {
+  position: fixed; top: 60px; right: 12px; bottom: 12px; width: 280px; z-index: 40;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; overflow-y: auto; box-shadow: 0 16px 50px rgba(0,0,0,.5);
+}
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.ref-cell { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 1; }
+.ref-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ref-del {
+  position: absolute; top: 4px; right: 4px; border: 0; border-radius: 6px;
+  background: rgba(0,0,0,.6); color: #fff; width: 20px; height: 20px; font-size: 11px; cursor: pointer;
+}
+.ref-prompt { margin-top: 12px; }
+.ref-prompt-text {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; font-size: 11px; line-height: 1.7; white-space: pre-wrap;
+  color: var(--sub); margin: 6px 0 10px; font-family: inherit;
+}

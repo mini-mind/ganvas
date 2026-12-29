@@ -2,10 +2,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store.jsx'
 import { mark } from '../lib/timing.js'
 import { sfx } from '../lib/sfx.js'
-import { getLevel, runtime, PIXELRPG_SCHEMA } from '../schema/pixelRPGSchema.js'
+import { getLevel, runtime } from '../schema/pixelRPGSchema.js'
 import CardPortrait from '../art/CardPortrait.jsx'
 import PixelHero from '../art/PixelHero.jsx'
+import SpriteAnim from '../art/SpriteAnim.jsx'
+import SheetUploadBox from '../components/SheetUploadBox.jsx'
 import { mutateParams } from '../art/CharacterSVG.jsx'
+import { makeHeroWalkSheet, makeDefaultFxSheet, PROMPT_TEMPLATE } from '../lib/sheet.js'
 
 const TILE_CLASS = { '#': 't-rock', '~': 't-water', T: 't-grass', f: 't-flower', '.': 't-ground' }
 
@@ -15,23 +18,34 @@ const DIRS = {
   W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0],
 }
 
+const TITLE_BY_TYPE = { hero: '主角 · 动作表', npc: 'NPC · 动作表', vfx: '特效 · 动画表' }
+
 export default function RPGStage() {
   const { state, dispatch } = useStore()
   const { game, candidates, cardModalId } = state
   const level = getLevel(game)
   const [pos, setPos] = useState(level.playerStart)
   const [facing, setFacing] = useState(1)
-  const [dialog, setDialog] = useState(null) // 触发的 trigger 对象
+  const [dialog, setDialog] = useState(null)
+  const [panel, setPanel] = useState(null) // {type:'hero'|'npc'|'vfx', trigger?}
+  const [refOpen, setRefOpen] = useState(false)
   const posRef = useRef(pos)
   const busyRef = useRef(false)
   const movedMarked = useRef(false)
+
+  // 一次性初始化：内置默认素材（主角走图 + 池中魔法阵），已上传则不动
+  useEffect(() => {
+    if (!level.playerAnim) dispatch({ type: 'patchLevel', patch: { playerAnim: makeHeroWalkSheet() } })
+    const vfx = (level.triggers || []).find((t) => t.kind === 'vfx')
+    if (vfx && !vfx.anim) dispatch({ type: 'patchTrigger', triggerId: vfx.id, patch: { anim: makeDefaultFxSheet() } })
+  }, [level])
 
   useEffect(() => {
     posRef.current = pos
   }, [pos])
   useEffect(() => {
-    busyRef.current = !!dialog || !!candidates || !!cardModalId
-  }, [dialog, candidates, cardModalId])
+    busyRef.current = !!dialog || !!candidates || !!cardModalId || !!panel || refOpen
+  }, [dialog, candidates, cardModalId, panel, refOpen])
 
   const cardOf = (id) => game.cards.find((c) => c.id === id)
 
@@ -62,6 +76,8 @@ export default function RPGStage() {
 
   useEffect(() => {
     function onKey(e) {
+      const tag = e.target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return
       const dir = DIRS[e.key]
       if (dir) {
         e.preventDefault()
@@ -74,8 +90,50 @@ export default function RPGStage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [level, dialog])
 
+  function saveSheet(anim) {
+    if (panel?.type === 'hero') {
+      dispatch({ type: 'patchLevel', patch: { playerAnim: anim } })
+      mark('素材动作上传')
+      dispatch({ type: 'toast', text: '主角动作表已放进游戏——走两步看看' })
+    } else if (panel?.type === 'npc') {
+      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim } })
+      mark('素材动作上传')
+      dispatch({ type: 'toast', text: `「${panel.trigger.name}」已换成你的动作（不用重新生成）` })
+    } else if (panel?.type === 'vfx') {
+      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim } })
+      mark('素材特效上传')
+      dispatch({ type: 'toast', text: '特效已替换——这张就是你在游戏里看到的最终效果' })
+    }
+    sfx.apply()
+    setPanel(null)
+  }
+
+  async function addRef(e) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      const { fileToSheetDataURL } = await import('../lib/sheet.js')
+      const url = await fileToSheetDataURL(file, 256)
+      dispatch({ type: 'patchGame', patch: { refs: [...(game.refs || []), url] } })
+      mark('参考图上传')
+    } catch {
+      dispatch({ type: 'toast', text: '图片读取失败', tone: 'warn' })
+    }
+  }
+
+  function copyPrompt() {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(PROMPT_TEMPLATE).then(() => {
+        mark('提示词复制')
+        dispatch({ type: 'toast', text: '提示词已复制——贴进即梦/LiblibAI，素材回来拖进来' })
+      }).catch(() => dispatch({ type: 'toast', text: PROMPT_TEMPLATE }))
+    } else dispatch({ type: 'toast', text: PROMPT_TEMPLATE })
+  }
+
   const npc = dialog?.kind === 'npc' ? dialog : null
   const npcCard = npc ? cardOf(npc.cardId) : null
+  const vfxTriggers = (level.triggers || []).filter((t) => t.kind === 'vfx')
 
   return (
     <div className="stage-main">
@@ -86,10 +144,17 @@ export default function RPGStage() {
               <div key={`${x},${y}`} className={`rpg-tile ${TILE_CLASS[ch] || 't-ground'} ${(x + y) % 2 ? 'alt' : ''}`} style={{ gridColumn: x + 1, gridRow: y + 1 }} />
             )),
           )}
+          {vfxTriggers.map((t) => (
+            <div key={t.id} className="rpg-entity rpg-vfx" style={{ gridColumn: t.x + 1, gridRow: t.y + 1 }} title="点击替换特效" onClick={() => setPanel({ type: 'vfx', trigger: t })}>
+              {t.anim && <SpriteAnim anim={t.anim} size={52} />}
+            </div>
+          ))}
           {(level.triggers || []).filter((t) => t.kind === 'npc').map((t) => (
             <div key={t.id} className="rpg-entity" style={{ gridColumn: t.x + 1, gridRow: t.y + 1 }} onClick={() => openDialog(t)}>
-              <CardPortrait card={cardOf(t.cardId)} size={52} />
-              <span className="rpg-npc-name">{t.name}</span>
+              {t.anim
+                ? <SpriteAnim anim={t.anim} size={48} />
+                : <CardPortrait card={cardOf(t.cardId)} size={52} />}
+              <span className="rpg-npc-name">{t.name}{t.anim ? ' · 已换动作' : ''}</span>
             </div>
           ))}
           {(level.triggers || []).filter((t) => t.kind === 'sign').map((t) => (
@@ -97,8 +162,10 @@ export default function RPGStage() {
               <span className="rpg-sign">🪧</span>
             </div>
           ))}
-          <div className="rpg-player" style={{ gridColumn: pos.x + 1, gridRow: pos.y + 1 }}>
-            <PixelHero facing={facing} size={44} />
+          <div className="rpg-player" style={{ gridColumn: pos.x + 1, gridRow: pos.y + 1 }} title="点击替换主角动作表" onClick={() => setPanel({ type: 'hero' })}>
+            {level.playerAnim
+              ? <SpriteAnim anim={level.playerAnim} size={44} />
+              : <PixelHero facing={facing} size={44} />}
           </div>
           {dialog && (
             <div className="dialog-box rpg-dialog" onClick={(e) => e.stopPropagation()}>
@@ -124,8 +191,10 @@ export default function RPGStage() {
               </div>
               {npcCard && (
                 <div className="rpg-dialog-actions">
-                  {npcCard?.image && <span className="dim insp-hint">该角色使用自定义立绘</span>}
                   {!npcCard?.image && (
+                    <button className="btn ghost" onClick={() => setPanel({ type: 'npc', trigger: dialog })}>🖼 上传动作表</button>
+                  )}
+                  {!npcCard?.image && !dialog.anim && (
                     <button className="btn accent" onClick={() => {
                       const card = cardOf(npc.cardId)
                       const list = [mutateParams(card.params), mutateParams(card.params), mutateParams(card.params)]
@@ -133,10 +202,12 @@ export default function RPGStage() {
                       mark('RPG换装')
                     }}>✨ 改一套形象（全图同步）</button>
                   )}
+                  {dialog.anim && <span className="dim insp-hint">此 NPC 使用你的动作表素材</span>}
                 </div>
               )}
             </div>
           )}
+          <button className="rpg-ref-btn" title="风格参考图 + 提示词模板" onClick={() => setRefOpen((v) => !v)}>🎨 参考图</button>
         </div>
         <div className="rpg-controls">
           <div className="rpg-dpad">
@@ -147,10 +218,60 @@ export default function RPGStage() {
             </div>
             <button onClick={() => doStep(0, 1)}>▼</button>
           </div>
-          <span className="rpg-hint">方向键 / WASD 移动 · 撞到人触发对话 · 对话文字可以直接改</span>
+          <span className="rpg-hint">方向键 / WASD 移动 · 撞人触发对话 · 点主角/NPC/魔法阵可换素材</span>
         </div>
       </div>
+
+      {panel && (
+        <div className="modal-mask" onClick={() => setPanel(null)}>
+          <div className="modal sheet-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <b>{TITLE_BY_TYPE[panel.type]}</b>
+              <button className="x" onClick={() => setPanel(null)}>✕</button>
+            </div>
+            <SheetUploadBox
+              title="拖一张横向帧图进来，立刻在地图里看到它动"
+              defaults={panel.type === 'hero' ? { fw: 16, fh: 20, frames: 4, fps: 6 } : panel.type === 'vfx' ? { fw: 48, fh: 48, frames: 6, fps: 10 } : { fw: 32, fh: 32, frames: 4, fps: 8 }}
+              onSaved={saveSheet}
+            />
+            <div className="modal-foot">
+              {panel.type === 'hero' && (
+                <button className="btn ghost" onClick={() => saveSheet(makeHeroWalkSheet())}>恢复默认走图</button>
+              )}
+              {panel.type === 'vfx' && (
+                <button className="btn ghost" onClick={() => saveSheet(makeDefaultFxSheet())}>恢复默认魔法阵</button>
+              )}
+              {panel.type === 'npc' && panel.trigger.anim && (
+                <button className="btn ghost" onClick={() => { dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim: null } }); setPanel(null); dispatch({ type: 'toast', text: '已恢复立绘形象' }) }}>移除动作表，恢复立绘</button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {refOpen && (
+        <div className="ref-panel">
+          <div className="insp-title">🎨 风格参考图 <span className="dim">（生成素材时对照这些）</span></div>
+          <div className="ref-grid">
+            {(game.refs || []).map((r, i) => (
+              <div key={i} className="ref-cell">
+                <img src={r} alt={`参考${i + 1}`} />
+                <button className="ref-del" onClick={() => dispatch({ type: 'patchGame', patch: { refs: game.refs.filter((_, j) => j !== i) } })}>✕</button>
+              </div>
+            ))}
+            {(game.refs || []).length === 0 && <p className="insp-hint">还没有参考图——把你觉得"对味"的风格图传 1-3 张</p>}
+          </div>
+          <label className="btn ghost w-full upload-label">
+            ＋ 添加参考图（本地处理）
+            <input type="file" accept="image/*" hidden onChange={addRef} />
+          </label>
+          <div className="ref-prompt">
+            <div className="insp-title">提示词模板</div>
+            <pre className="ref-prompt-text">{PROMPT_TEMPLATE}</pre>
+            <button className="btn accent w-full" onClick={copyPrompt}>复制，贴进即梦 / LiblibAI</button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
-
