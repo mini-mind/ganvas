@@ -1,0 +1,11 @@
+# 依赖与产物
+node_modules/
+dist/
+
+# 本地测试产物
+.playwright-cli/
+shots/
+
+# 系统与日志
+*.log
+.DS_Store
