@@ -35,7 +35,7 @@ function clearPointingTo(scenes, id) {
 export function reducer(state, a) {
   switch (a.type) {
     case 'load':
-      return { ...state, game: a.game, currentSceneId: a.game.scenes[0]?.id || null, selection: null }
+      return { ...state, game: a.game, currentSceneId: a.game.scenes?.[0]?.id || null, selection: null }
     case 'loadShare':
       return { ...state, game: a.game, currentSceneId: a.game.scenes[0]?.id || null, playOpen: true, playFromShare: true }
     case 'setView':
@@ -141,6 +141,11 @@ export function reducer(state, a) {
       }
     case 'closeCandidates':
       return { ...state, candidates: null }
+    case 'patchTrigger':
+      return {
+        ...state,
+        game: { ...state.game, level: { ...state.game.level, triggers: state.game.level.triggers.map((t) => (t.id === a.triggerId ? { ...t, ...a.patch } : t)) } },
+      }
     case 'openCard':
       return { ...state, cardModalId: a.id }
     case 'closeCard':

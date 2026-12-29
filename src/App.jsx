@@ -10,6 +10,8 @@ import Toasts from './components/Toasts.jsx'
 import StageView from './views/StageView.jsx'
 import FlowView from './views/FlowView.jsx'
 import PlayMode from './views/PlayMode.jsx'
+import RPGStage from './views/RPGStage.jsx'
+import PixelHero from './art/PixelHero.jsx'
 import { CardModal, CandidatesModal } from './components/Cards.jsx'
 
 function TemplatePicker() {
@@ -23,21 +25,35 @@ function TemplatePicker() {
       <div className="picker-cards">
         {TEMPLATES.filter((t) => t.unlocked).map((t) => {
           const g = t.build()
-          const c0 = g.cards[0], c1 = g.cards[1]
+          const c0 = g.cards[0]
+          const c1 = g.cards[1] || g.cards[0]
           return (
             <div key={t.id} className="pick-card" style={{ '--theme': t.theme }}
               onClick={() => { mark('选模板'); dispatch({ type: 'load', game: g }); dispatch({ type: 'toast', text: `已载入「${t.name}」— 从左侧拖角色卡到舞台试试` }) }}>
               <div className="pick-preview">
-                <BgSVG kind={g.scenes[0].bg} className="pick-bg" />
-                <div className="pick-chars">
-                  <CardPortrait card={c0} size={110} />
-                  <CardPortrait card={c1} size={110} />
-                </div>
-                <div className="pick-dialog">{g.scenes[0].dialog.text}</div>
+                {t.schemaId === 'pixelrpg' ? (
+                  <>
+                    <div className="pick-bg rpg-preview-bg" />
+                    <div className="pick-chars">
+                      <PixelHero size={92} />
+                      <CardPortrait card={c0} size={92} />
+                    </div>
+                    <div className="pick-dialog">{g.level.triggers[0].text}</div>
+                  </>
+                ) : (
+                  <>
+                    <BgSVG kind={g.scenes[0].bg} className="pick-bg" />
+                    <div className="pick-chars">
+                      <CardPortrait card={c0} size={110} />
+                      <CardPortrait card={c1} size={110} />
+                    </div>
+                    <div className="pick-dialog">{g.scenes[0].dialog.text}</div>
+                  </>
+                )}
               </div>
               <div className="pick-meta">
                 <b style={{ color: t.theme }}>{t.name}</b>
-                <span>{t.tag} · {g.scenes.length} 幕 · {g.cards.length} 张角色卡</span>
+                <span>{t.tag} · {t.schemaId === 'pixelrpg' ? `${g.level.triggers.length} 个触发` : `${g.scenes.length} 幕`} · {g.cards.length} 张角色卡</span>
                 <button className="btn accent">开始改编 →</button>
               </div>
             </div>
@@ -61,7 +77,7 @@ function Shell() {
   return (
     <div className="app">
       <TopBar />
-      {view === 'stage' ? <StageView /> : <FlowView />}
+      {game.schemaId === 'pixelrpg' ? <RPGStage /> : view === 'stage' ? <StageView /> : <FlowView />}
       {playOpen && <PlayMode startSceneId={currentSceneId || game.scenes[0].id} />}
       <CardModal />
       <CandidatesModal />
@@ -77,7 +93,7 @@ export default function App() {
       return { ...initialState, game: share, currentSceneId: share.scenes[0].id, playOpen: true, playFromShare: true }
     }
     const stored = loadStored()
-    if (stored?.scenes?.length) {
+    if (stored && (stored.scenes?.length || stored.level)) {
       return { ...initialState, game: stored, currentSceneId: stored.scenes[0].id }
     }
     return initialState

@@ -39,8 +39,14 @@ export default function TopBar() {
     <header className="topbar">
       <div className="brand">◈ Ganvas <span className="dim">demo</span></div>
       <div className="tabs">
-        <button className={`tab ${view === 'stage' ? 'on' : ''}`} onClick={() => { dispatch({ type: 'setView', view: 'stage' }); mark('切舞台') }}>🎭 舞台</button>
-        <button className={`tab ${view === 'flow' ? 'on' : ''}`} onClick={() => { dispatch({ type: 'setView', view: 'flow' }); mark('切流图') }}>🕸 流程</button>
+        {game.schemaId === 'pixelrpg' ? (
+          <button className="tab on">🌍 世界</button>
+        ) : (
+          <>
+            <button className={`tab ${view === 'stage' ? 'on' : ''}`} onClick={() => { dispatch({ type: 'setView', view: 'stage' }); mark('切舞台') }}>🎭 舞台</button>
+            <button className={`tab ${view === 'flow' ? 'on' : ''}`} onClick={() => { dispatch({ type: 'setView', view: 'flow' }); mark('切流图') }}>🕸 流程</button>
+          </>
+        )}
       </div>
       <div className="sp" />
       <span className="tpl-chip" style={{ borderColor: '#7c6cff' }}>{game.title}{playFromShare ? ' · 分享副本' : ''}</span>
@@ -61,7 +67,9 @@ export default function TopBar() {
           )}
         </div>
         <button className="btn ghost" onClick={doShare}>↗ 分享</button>
-        <button className="btn accent" onClick={() => { dispatch({ type: 'play', open: true }); mark('试玩') }}>▶ 试玩</button>
+        {game.schemaId !== 'pixelrpg' && (
+          <button className="btn accent" onClick={() => { dispatch({ type: 'play', open: true }); mark('试玩') }}>▶ 试玩</button>
+        )}
       </div>
     </header>
   )

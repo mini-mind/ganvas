@@ -76,6 +76,38 @@ function tpl都市() {
   return { title: '都市 · 雨夜末班车', cards, scenes }
 }
 
+
+function tplRPG村() {
+  const cards = [
+    { id: 'laozhou', name: '村长老周', accent: '#c9a24a', params: { skin: '#e8b890', hair: '#6b6b5a', hairStyle: 'short', outfit: '#5a6b7c', accessory: 'none' } },
+    { id: 'ashi', name: '铁匠阿石', accent: '#e26d5a', params: { skin: '#f6c9a8', hair: '#4a3a2a', hairStyle: 'short', outfit: '#8a5a3a', accessory: 'none' } },
+  ]
+  // 手工预置关卡（20×12）：'#' 岩壁 '~' 水 'T' 草丛 'f' 花 '.' 草地
+  const level = {
+    rows: [
+      '####################',
+      '#........##........#',
+      '#..T.....##....f...#',
+      '#..T.....##........#',
+      '#......~~..........#',
+      '#.....~~~~.........#',
+      '#......~~..........#',
+      '#..................#',
+      '#..####....####....#',
+      '#..#..#....#f.#....#',
+      '#..####....####..T.#',
+      '####################',
+    ],
+    playerStart: { x: 2, y: 9 },
+    triggers: [
+      { id: 't-zhou', kind: 'npc', x: 5, y: 7, cardId: 'laozhou', name: '村长老周', text: '年轻人，出去历练之前，先去铁匠铺备把趁手的家伙。' },
+      { id: 't-shi', kind: 'npc', x: 14, y: 7, cardId: 'ashi', name: '铁匠阿石', text: '剑磨好了——记住，装备是死的，人才是活的。' },
+      { id: 't-sign', kind: 'sign', x: 9, y: 6, name: '路牌', text: '北：竹林与夜峰。南：雨夜镇。别在泉水里洗澡。' },
+    ],
+  }
+  return { schemaId: 'pixelrpg', title: '像素 RPG · 试炼之村', cards, level }
+}
+
 // 模板注册表：模板 = { schemaId, build, unlocked }
 // schemaId 指向 schema 目录（当前仅 galgame）；未解锁品类不在此放占位条目，
 // 立项通过后随其 Schema/Runtime/Renderer 一起接入（见 src/schema/galgameSchema.js）
@@ -83,6 +115,7 @@ export const TEMPLATES = [
   { id: 'campus', name: '校园 · 午休的约定', tag: '青涩日常', schemaId: 'galgame', unlocked: true, build: tpl校园, theme: '#6b9bff' },
   { id: 'fantasy', name: '玄幻 · 下山', tag: '东方仙侠', schemaId: 'galgame', unlocked: true, build: tpl玄幻, theme: '#7fd0a8' },
   { id: 'urban', name: '都市 · 雨夜末班车', tag: '现实向', schemaId: 'galgame', unlocked: true, build: tpl都市, theme: '#e07aa8' },
+  { id: 'rpgvillage', name: '像素 RPG · 试炼之村', tag: '像素风 · 可走动（实验）', schemaId: 'pixelrpg', unlocked: true, build: tplRPG村, theme: '#7bb661' },
 ]
 
 export const BG_KINDS = [
