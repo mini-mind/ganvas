@@ -76,10 +76,13 @@ function tpl都市() {
   return { title: '都市 · 雨夜末班车', cards, scenes }
 }
 
+// 模板注册表：模板 = { schemaId, build, unlocked }
+// schemaId 指向 schema 目录（当前仅 galgame）；未解锁品类不在此放占位条目，
+// 立项通过后随其 Schema/Runtime/Renderer 一起接入（见 src/schema/galgameSchema.js）
 export const TEMPLATES = [
-  { id: 'campus', name: '校园 · 午休的约定', tag: '青涩日常', build: tpl校园, theme: '#6b9bff' },
-  { id: 'fantasy', name: '玄幻 · 下山', tag: '东方仙侠', build: tpl玄幻, theme: '#7fd0a8' },
-  { id: 'urban', name: '都市 · 雨夜末班车', tag: '现实向', build: tpl都市, theme: '#e07aa8' },
+  { id: 'campus', name: '校园 · 午休的约定', tag: '青涩日常', schemaId: 'galgame', unlocked: true, build: tpl校园, theme: '#6b9bff' },
+  { id: 'fantasy', name: '玄幻 · 下山', tag: '东方仙侠', schemaId: 'galgame', unlocked: true, build: tpl玄幻, theme: '#7fd0a8' },
+  { id: 'urban', name: '都市 · 雨夜末班车', tag: '现实向', schemaId: 'galgame', unlocked: true, build: tpl都市, theme: '#e07aa8' },
 ]
 
 export const BG_KINDS = [

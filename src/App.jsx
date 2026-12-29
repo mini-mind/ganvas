@@ -21,7 +21,7 @@ function TemplatePicker() {
         <p>像拼素材一样拼 galgame：选一个模板开始改编 —— 拖立绘、连分支、秒开预览、链接即玩</p>
       </div>
       <div className="picker-cards">
-        {TEMPLATES.map((t) => {
+        {TEMPLATES.filter((t) => t.unlocked).map((t) => {
           const g = t.build()
           const c0 = g.cards[0], c1 = g.cards[1]
           return (
