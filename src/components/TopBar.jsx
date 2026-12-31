@@ -50,6 +50,7 @@ export default function TopBar() {
       </div>
       <div className="sp" />
       <span className="tpl-chip" style={{ borderColor: '#7c6cff' }}>{game.title}{playFromShare ? ' · 分享副本' : ''}</span>
+      <button className="btn ghost" title="回到模板选择页（当前作品存档将被覆盖）" onClick={() => { if (window.confirm('新建将覆盖当前存档，确定？')) { try { localStorage.removeItem('ganvas.game') } catch {} dispatch({ type: 'newGame' }); mark('新建') } }}>🏠 新建</button>
       <div className="tb-actions">
         <div className="timing-wrap">
           <button className="btn ghost" title="操作统计" onClick={() => setTimingOpen((v) => !v)}>⏱</button>
