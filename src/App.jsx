@@ -3,6 +3,7 @@ import { StoreProvider, useStore, initialState, loadStored, persist } from './st
 import { gameFromHash } from './lib/share.js'
 import { mark } from './lib/timing.js'
 import { TEMPLATES } from './data/templates.jsx'
+import { WORKFLOWS } from './lib/sheet.js'
 import BgSVG from './art/BgSVG.jsx'
 import CardPortrait from './art/CardPortrait.jsx'
 import PixelHero from './art/PixelHero.jsx'
@@ -24,6 +25,22 @@ function TemplatePicker() {
         <div className="wordmark">◈ G<span className="wm-accent">A</span>NVAS</div>
         <p className="tagline">Game + Canvas —— 生成素材，进画布测试，链接即玩</p>
         <span className="ver-badge">v0.2 · 设计预览</span>
+      </div>
+      <div className="how-strip">
+        <div className="how-step"><b>① 生成</b><span>任选工作流出素材，预设卡里有提示词</span></div>
+        <div className="how-step"><b>② 测试</b><span>拖进画布，当场在自己的游戏里看效果</span></div>
+        <div className="how-step"><b>③ 分享</b><span>链接发出去，收集"改一步就成"的反馈</span></div>
+      </div>
+      <div className="picker-group">
+        <div className="picker-group-title">⚙️ 生成工作流任选（生成归它们，测试归这里）</div>
+        <div className="landing-wfs">
+          {WORKFLOWS.map((w) => (
+            <div key={w.name} className="ref-wf">
+              <b>{w.name}</b>{w.stars && <em className="wf-stars">{w.stars}</em>}
+              <span>{w.desc}</span>
+            </div>
+          ))}
+        </div>
       </div>
       {Object.keys(GROUP_TITLES).map((sid) => {
         const list = TEMPLATES.filter((t) => t.unlocked && t.schemaId === sid)

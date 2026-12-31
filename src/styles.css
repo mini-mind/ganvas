@@ -498,3 +498,12 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .toast.warn { border-left-color: var(--warn); }
 .pick-card .pick-meta { gap: 8px; }
 .play-overlay { background: radial-gradient(120% 100% at 50% 0%, rgba(20,16,32,.55) 0%, #05070c 70%); }
+
+.how-strip { display: flex; gap: 14px; width: min(100%, 1040px); margin-top: 36px; }
+.how-step { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.how-step b { color: var(--accent2); font-size: 13px; }
+.how-step span { color: var(--sub); font-size: 12px; line-height: 1.6; }
+.landing-wfs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 1040px); }
+.wf-stars { color: var(--ok); font-style: normal; font-size: 11px; }
+.wf-prompt { display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 10.5px; color: var(--sub); margin-top: 4px; font-family: inherit; }
+.wf-out { color: var(--ok); font-style: normal; font-size: 10.5px; margin-top: 3px; }

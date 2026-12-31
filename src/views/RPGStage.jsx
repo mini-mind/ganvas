@@ -282,7 +282,11 @@ export default function RPGStage() {
             <div className="insp-title">工作流预设（生成归它们，测试归这里）</div>
             {WORKFLOWS.map((w) => (
               <div key={w.name} className="ref-wf">
-                <b>{w.name}</b><span>{w.desc}</span><em>{w.how}</em>
+                <b>{w.name}</b>{w.stars && <em className="wf-stars">{w.stars}</em>}
+                <span>{w.desc}</span>
+                <em>{w.how}</em>
+                {w.prompt && <code className="wf-prompt">{w.prompt}</code>}
+                {w.outputs && <em className="wf-out">产出：{w.outputs}</em>}
               </div>
             ))}
           </div>

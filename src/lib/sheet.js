@@ -90,9 +90,13 @@ export function makeDefaultFxSheet() {
 
 // 工作流预设：上游发电机清单（生成归它们，测试归 Ganvas）
 export const WORKFLOWS = [
-  { name: 'agent-sprite-forge', desc: 'Claude Code 技能包（14.9k★ MIT）：角色动作帧/八方向/地图，产出 sheet 直接拖进来测', how: '在 Claude Code 里装 skill → 请求生成 sprite sheet → 导出图片拖进本画布' },
+  { name: 'agent-sprite-forge', stars: '14.9k★ · MIT',
+    desc: 'Codex 技能包：角色动作帧 / 八方向 / 分层地图 / FX / 可玩 HTML 原型',
+    how: 'git clone 仓库 → pip install -r requirements.txt → 复制 skills 到 ~/.codex/skills → Codex 里用提示词生成',
+    prompt: 'Use $generate2dsprite to create a side-view knight walk animation (4 frames).',
+    outputs: 'sheet-transparent.png（横向帧图）直接拖进画布即可播放' },
   { name: '即梦 / 可灵', desc: '国内直出主力，视频向一致性', how: '用下方提示词模板生成 → 导出帧图拖进来' },
-  { name: 'LiblibAI / ComfyUI', desc: '工作流+LoRA 一致性，免费但需装环境', how: '工作流出图 → 拖进来' },
+  { name: 'LiblibAI / ComfyUI', desc: '工作流 + LoRA 一致性，免费但需装环境', how: '工作流出图 → 拖进来' },
 ]
 
 // 风格参考提示词模板（复制到即梦 / LiblibAI / ComfyUI 工作流）
