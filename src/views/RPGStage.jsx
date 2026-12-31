@@ -55,6 +55,19 @@ export default function RPGStage() {
     sfx.confirm()
   }
 
+  // 关闭前从 DOM 回读台词（修复：编辑后立即关闭时 blur 丢弃编辑）
+  function closeDialog() {
+    if (!dialog) return setDialog(null)
+    const el = document.querySelector('.rpg-dialog .dialog-text')
+    const t = el?.textContent.trim()
+    if (el && t && t !== dialog.text) {
+      dispatch({ type: 'patchTrigger', triggerId: dialog.id, patch: { text: t } })
+      mark('RPG改台词')
+      dispatch({ type: 'toast', text: '台词已改——不用重新生成，这就是画布的用处' })
+    }
+    setDialog(null)
+  }
+
   function doStep(dx, dy) {
     if (busyRef.current) return
     if (dx) setFacing(dx)
@@ -83,7 +96,7 @@ export default function RPGStage() {
         e.preventDefault()
         doStep(dir[0], dir[1])
       } else if ((e.key === 'e' || e.key === 'E' || e.key === 'Escape') && dialog) {
-        setDialog(null)
+        closeDialog()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -172,7 +185,7 @@ export default function RPGStage() {
               <div className="name-row">
                 <span className="name-plate" style={{ borderColor: npcCard?.accent || '#c9a24a', color: npcCard?.accent || '#c9a24a' }}>{dialog.name}</span>
                 <span className="sp" />
-                <button className="pill-x" onClick={() => setDialog(null)}>✕ 关闭（E）</button>
+                <button className="pill-x" onClick={() => closeDialog()}>✕ 关闭（E）</button>
               </div>
               <div
                 className="dialog-text"

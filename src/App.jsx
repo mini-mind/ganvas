@@ -94,7 +94,7 @@ export default function App() {
     }
     const stored = loadStored()
     if (stored && (stored.scenes?.length || stored.level)) {
-      return { ...initialState, game: stored, currentSceneId: stored.scenes[0].id }
+      return { ...initialState, game: stored, currentSceneId: stored.scenes?.[0]?.id ?? null }
     }
     return initialState
   })
