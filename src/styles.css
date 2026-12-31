@@ -485,3 +485,16 @@ select.name-plate { background: var(--panel2); outline: none; }
 .picker-foot { margin-top: 44px; display: flex; gap: 18px; align-items: center; color: var(--sub); font-size: 12px; }
 .picker-foot a { color: var(--accent2); text-decoration: none; }
 .picker-foot a:hover { text-decoration: underline; }
+
+/* ===== v0.2 第 2 批：编辑器壳统一 ===== */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.topbar { height: 54px; }
+.brand { letter-spacing: 1px; }
+.btn { font-weight: 500; }
+.btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+.insp-title { text-transform: none; letter-spacing: .3px; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+.card-item:active { border-color: var(--accent); background: var(--panel2); }
+.toast { border-left: 3px solid var(--accent); }
+.toast.warn { border-left-color: var(--warn); }
+.pick-card .pick-meta { gap: 8px; }
+.play-overlay { background: radial-gradient(120% 100% at 50% 0%, rgba(20,16,32,.55) 0%, #05070c 70%); }
