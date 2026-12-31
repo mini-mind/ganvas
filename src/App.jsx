@@ -32,6 +32,20 @@ function TemplatePicker() {
         <div className="how-step"><b>③ 分享</b><span>链接发出去，收集"改一步就成"的反馈</span></div>
       </div>
       <div className="picker-group">
+        <div className="picker-group-title">📚 画布工作流五步（每一步都把"选定版本"交给下一步）</div>
+        <div className="tut-grid">
+          {[
+            ['① 整理起始卡片', '上传或生成素材，进对应分组：参考图进参考区，动作表跟实体走'],
+            ['② 引用素材', '点主角/NPC/魔法阵 → 侧板里上传或选历史版本，画布引用即建立'],
+            ['③ 选定版本', '历史条里点一下，绿框标记的就是"交给游戏的版本"'],
+            ['④ 当场验证', '走两步、撞 NPC、看特效——效果不好，回历史条换上一版'],
+            ['⑤ 分享收集', '链接发出去，收"改一步就成"的反馈'],
+          ].map(([t, d]) => (
+            <div key={t} className="how-step"><b>{t}</b><span>{d}</span></div>
+          ))}
+        </div>
+      </div>
+      <div className="picker-group">
         <div className="picker-group-title">⚙️ 生成工作流任选（生成归它们，测试归这里）</div>
         <div className="landing-wfs">
           {WORKFLOWS.map((w) => (

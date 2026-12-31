@@ -575,3 +575,10 @@ body {
 .side-sec { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
 .side-sec-title { font-size: 11px; color: var(--sub); letter-spacing: 1px; margin-bottom: 8px; }
 .side-prompt { background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; font-size: 11px; color: var(--sub); line-height: 1.7; margin-bottom: 10px; }
+
+.hist-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.hist-cell { border: 2px solid var(--line); border-radius: 10px; padding: 3px; cursor: pointer; }
+.hist-cell.on { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(79,208,138,.25); }
+
+.tut-grid { display: flex; gap: 14px; width: min(100%, 1040px); flex-wrap: wrap; }
+.tut-grid .how-step { min-width: 170px; }

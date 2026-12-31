@@ -145,15 +145,15 @@ export default function RPGStage() {
 
   function saveSheet(anim) {
     if (panel?.type === 'hero') {
-      dispatch({ type: 'patchLevel', patch: { playerAnim: anim } })
+      dispatch({ type: 'patchLevel', patch: { playerAnim: anim, heroHistory: [...(level.heroHistory || []), anim].slice(-8) } })
       mark('素材动作上传')
       dispatch({ type: 'toast', text: '主角动作表已放进游戏——走两步看看' })
     } else if (panel?.type === 'npc') {
-      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim } })
+      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim, animHistory: [...(panel.trigger.animHistory || []), anim].slice(-8) } })
       mark('素材动作上传')
       dispatch({ type: 'toast', text: `「${panel.trigger.name}」已换成你的动作（不用重新生成）` })
     } else if (panel?.type === 'vfx') {
-      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim } })
+      dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim, animHistory: [...(panel.trigger.animHistory || []), anim].slice(-8) } })
       mark('素材特效上传')
       dispatch({ type: 'toast', text: '特效已替换——这张就是你在游戏里看到的最终效果' })
     }
@@ -302,6 +302,27 @@ export default function RPGStage() {
                 onSaved={saveSheet}
               />
             </div>
+            {(() => {
+              const hist = panel.type === 'hero' ? (level.heroHistory || []) : (panel.trigger.animHistory || [])
+              const cur = panel.type === 'hero' ? level.playerAnim : panel.trigger.anim
+              if (!hist.length) return null
+              return (
+                <div className="side-sec">
+                  <div className="side-sec-title">历史版本（点击设为选定——交给游戏的版本）</div>
+                  <div className="hist-row">
+                    {hist.map((h, i) => (
+                      <div key={i} className={`hist-cell ${h.sheet === cur?.sheet ? 'on' : ''}`} title={`版本 ${i + 1}`} onClick={() => {
+                        if (panel.type === 'hero') dispatch({ type: 'patchLevel', patch: { playerAnim: h } })
+                        else dispatch({ type: 'patchTrigger', triggerId: panel.trigger.id, patch: { anim: h } })
+                        sfx.click()
+                      }}>
+                        <SpriteAnim anim={h} size={40} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })()}
             <div className="side-sec">
               <div className="side-sec-title">其它操作</div>
               {panel.type === 'hero' && (
