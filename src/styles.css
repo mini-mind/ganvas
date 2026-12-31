@@ -472,3 +472,16 @@ select.name-plate { background: var(--panel2); outline: none; }
 .ref-wf b { color: var(--text); font-size: 12px; }
 .ref-wf span { color: var(--sub); }
 .ref-wf em { color: var(--sub); font-style: normal; opacity: .8; }
+
+/* ===== v0.2 界面设计 pass：门面 ===== */
+.picker { align-items: center; padding: 56px 24px 40px; }
+.wordmark { font-size: 34px; font-weight: 800; letter-spacing: 3px; }
+.wm-accent { color: var(--accent); }
+.tagline { color: var(--sub); margin: 12px 0 8px; font-size: 15px; }
+.ver-badge { font-size: 11px; color: var(--accent2); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 12px; }
+.picker-group { width: min(100%, 1040px); margin-top: 34px; }
+.picker-group-title { font-size: 13px; color: var(--sub); letter-spacing: 2px; margin-bottom: 12px; padding-left: 4px; }
+.picker-group .picker-cards { display: flex; gap: 20px; justify-content: flex-start; flex-wrap: wrap; }
+.picker-foot { margin-top: 44px; display: flex; gap: 18px; align-items: center; color: var(--sub); font-size: 12px; }
+.picker-foot a { color: var(--accent2); text-decoration: none; }
+.picker-foot a:hover { text-decoration: underline; }
