@@ -466,3 +466,9 @@ select.name-plate { background: var(--panel2); outline: none; }
   padding: 10px; font-size: 11px; line-height: 1.7; white-space: pre-wrap;
   color: var(--sub); margin: 6px 0 10px; font-family: inherit;
 }
+
+.ref-workflows { margin-top: 12px; }
+.ref-wf { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 11px; }
+.ref-wf b { color: var(--text); font-size: 12px; }
+.ref-wf span { color: var(--sub); }
+.ref-wf em { color: var(--sub); font-style: normal; opacity: .8; }

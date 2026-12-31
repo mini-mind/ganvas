@@ -88,6 +88,13 @@ export function makeDefaultFxSheet() {
   return { sheet: c.toDataURL(), fw, fh, frames, fps }
 }
 
+// 工作流预设：上游发电机清单（生成归它们，测试归 Ganvas）
+export const WORKFLOWS = [
+  { name: 'agent-sprite-forge', desc: 'Claude Code 技能包（14.9k★ MIT）：角色动作帧/八方向/地图，产出 sheet 直接拖进来测', how: '在 Claude Code 里装 skill → 请求生成 sprite sheet → 导出图片拖进本画布' },
+  { name: '即梦 / 可灵', desc: '国内直出主力，视频向一致性', how: '用下方提示词模板生成 → 导出帧图拖进来' },
+  { name: 'LiblibAI / ComfyUI', desc: '工作流+LoRA 一致性，免费但需装环境', how: '工作流出图 → 拖进来' },
+]
+
 // 风格参考提示词模板（复制到即梦 / LiblibAI / ComfyUI 工作流）
 export const PROMPT_TEMPLATE = [
   '【像素风 RPG 素材】',

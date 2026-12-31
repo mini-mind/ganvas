@@ -8,7 +8,7 @@ import PixelHero from '../art/PixelHero.jsx'
 import SpriteAnim from '../art/SpriteAnim.jsx'
 import SheetUploadBox from '../components/SheetUploadBox.jsx'
 import { mutateParams } from '../art/CharacterSVG.jsx'
-import { makeHeroWalkSheet, makeDefaultFxSheet, PROMPT_TEMPLATE } from '../lib/sheet.js'
+import { makeHeroWalkSheet, makeDefaultFxSheet, PROMPT_TEMPLATE, WORKFLOWS } from '../lib/sheet.js'
 
 const TILE_CLASS = { '#': 't-rock', '~': 't-water', T: 't-grass', f: 't-flower', '.': 't-ground' }
 
@@ -265,6 +265,14 @@ export default function RPGStage() {
             ＋ 添加参考图（本地处理）
             <input type="file" accept="image/*" hidden onChange={addRef} />
           </label>
+          <div className="ref-workflows">
+            <div className="insp-title">工作流预设（生成归它们，测试归这里）</div>
+            {WORKFLOWS.map((w) => (
+              <div key={w.name} className="ref-wf">
+                <b>{w.name}</b><span>{w.desc}</span><em>{w.how}</em>
+              </div>
+            ))}
+          </div>
           <div className="ref-prompt">
             <div className="insp-title">提示词模板</div>
             <pre className="ref-prompt-text">{PROMPT_TEMPLATE}</pre>
