@@ -582,3 +582,25 @@ body {
 
 .tut-grid { display: flex; gap: 14px; width: min(100%, 1040px); flex-wrap: wrap; }
 .tut-grid .how-step { min-width: 170px; }
+
+/* ===== v0.5 照抄 OiiOii 视觉系统（#121212 中性面 + 彩色分类标签 + 封面卡）===== */
+:root { --bg:#121212; --panel:#181818; --panel2:#1e1e1e; --line:rgba(255,255,255,.08); --sub:#a8a8a8; }
+body { background:#121212; }
+.picker { background:#121212; }
+.pick-preview { aspect-ratio: 16/9; }
+.pick-preview::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.72) 100%); }
+.pick-tag {
+  position:absolute; top:10px; left:10px; z-index:3;
+  color:#fff; font-size:11px; font-weight:600; border-radius:6px; padding:2px 8px;
+}
+.pick-cover-title {
+  position:absolute; left:14px; right:14px; bottom:10px; z-index:2;
+  color:#fff; font-size:17px; font-weight:800; letter-spacing:1px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.8);
+}
+.pick-meta { padding: 12px 14px 16px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+.pick-meta span { font-size:12px; color:var(--sub); }
+.rpg-preview-bg { background: linear-gradient(180deg,#2a3340 0%, #1fe8da33 100%), #121212; }
+
+/* 封面卡收敛：标题+标签承载信息，引文行移出封面 */
+.pick-preview .pick-dialog { display: none; }

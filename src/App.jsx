@@ -24,7 +24,7 @@ function TemplatePicker() {
       <div className="picker-head">
         <div className="wordmark">◈ G<span className="wm-accent">A</span>NVAS</div>
         <p className="tagline">Game + Canvas —— 生成素材，进画布测试，链接即玩</p>
-        <span className="ver-badge">v0.2 · 设计预览</span>
+        <span className="ver-badge">v0.5 · 照抄 OiiOii 视觉系统</span>
       </div>
       <div className="how-strip">
         <div className="how-step"><b>① 生成</b><span>任选工作流出素材，预设卡里有提示词</span></div>
@@ -72,6 +72,7 @@ function TemplatePicker() {
                   <div key={t.id} className="pick-card" style={{ '--theme': t.theme }}
                     onClick={() => { mark('选模板'); dispatch({ type: 'load', game: g }); dispatch({ type: 'toast', text: `已载入「${t.name}」` }) }}>
                     <div className="pick-preview">
+                      <span className="pick-tag" style={{ background: t.theme }}>{t.tag}</span>
                       {t.schemaId === 'pixelrpg' ? (
                         <>
                           <div className="pick-bg rpg-preview-bg" />
@@ -79,6 +80,7 @@ function TemplatePicker() {
                             <PixelHero size={92} />
                             <CardPortrait card={c0} size={92} />
                           </div>
+                          <div className="pick-cover-title">{t.name}</div>
                           <div className="pick-dialog">{previewText}</div>
                         </>
                       ) : (
@@ -88,13 +90,13 @@ function TemplatePicker() {
                             <CardPortrait card={c0} size={110} />
                             <CardPortrait card={c1} size={110} />
                           </div>
+                          <div className="pick-cover-title">{t.name}</div>
                           <div className="pick-dialog">{previewText}</div>
                         </>
                       )}
                     </div>
                     <div className="pick-meta">
-                      <b style={{ color: t.theme }}>{t.name}</b>
-                      <span>{t.tag} · {t.schemaId === 'pixelrpg' ? `${g.level.triggers.length} 个触发` : `${g.scenes.length} 幕`} · {g.cards.length} 张角色卡</span>
+                      <span>{t.schemaId === 'pixelrpg' ? `${g.level.triggers.length} 个触发` : `${g.scenes.length} 幕`} · {g.cards.length} 张角色卡</span>
                       <button className="btn accent">开始改编 →</button>
                     </div>
                   </div>
