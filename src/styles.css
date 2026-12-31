@@ -507,3 +507,71 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .wf-stars { color: var(--ok); font-style: normal; font-size: 11px; }
 .wf-prompt { display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 10.5px; color: var(--sub); margin-top: 4px; font-family: inherit; }
 .wf-out { color: var(--ok); font-style: normal; font-size: 10.5px; margin-top: 3px; }
+
+/* ===== v0.4 OiiOii 风格改造：玻璃拟态 + 画布优先 ===== */
+body {
+  background:
+    radial-gradient(900px 480px at 72% -10%, rgba(124,108,255,.16), transparent 60%),
+    radial-gradient(800px 420px at 8% 110%, rgba(79,156,245,.10), transparent 60%),
+    #0a0c12;
+}
+.topbar, .drawer, .inspector, .modal, .ref-panel, .timing-pop, .stage-stepper {
+  background: rgba(18, 22, 32, .78) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.modal { box-shadow: 0 40px 100px rgba(0,0,0,.65); border-radius: 20px; }
+.rpg-map {
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
+}
+.btn.accent { background: linear-gradient(135deg, #7c6cff, #4f9cf5); border: none; }
+.btn.accent:hover { filter: brightness(1.12); }
+.flow-canvas .react-flow { background: transparent; }
+.app, .stage-layout { background: transparent; }
+
+/* 无限画布视口 */
+.rpg-viewport {
+  position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden;
+  background:
+    radial-gradient(700px 380px at 70% -8%, rgba(124,108,255,.14), transparent 62%),
+    radial-gradient(2px 2px at 12px 14px, rgba(255,255,255,.05) 50%, transparent 51%),
+    radial-gradient(2px 2px at 42px 46px, rgba(255,255,255,.04) 50%, transparent 51%),
+    #0a0c12;
+  background-size: auto, 54px 54px, 54px 54px;
+  cursor: grab;
+  touch-action: none;
+}
+.rpg-viewport.panning { cursor: grabbing; }
+.rpg-world { position: absolute; inset: 0; transform-origin: 0 0; }
+.rpg-viewport .rpg-map { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: calc(var(--cols) * 40px); }
+.rpg-viewport .rpg-entity, .rpg-viewport .rpg-player { cursor: pointer; }
+.rpg-viewport .rpg-dialog {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  width: min(92%, 720px); z-index: 20; cursor: default;
+}
+.rpg-vfx-label { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--sub); white-space: nowrap; }
+.zoom-ctrl {
+  position: absolute; right: 14px; bottom: 16px; z-index: 15;
+  display: flex; flex-direction: column; gap: 6px;
+  background: rgba(18,22,32,.78); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 6px;
+}
+.zoom-ctrl button { width: 32px; height: 32px; border-radius: 9px; border: 0; background: transparent; color: var(--text); font-size: 15px; }
+.zoom-ctrl button:hover { background: rgba(255,255,255,.08); }
+
+/* 右侧素材面板（OiiOii 式：点实体即出） */
+.side-panel {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: 300px; z-index: 30;
+  background: rgba(18,22,32,.82); backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 18px;
+  padding: 16px; overflow-y: auto; box-shadow: 0 24px 70px rgba(0,0,0,.55);
+  animation: slidein .18s ease-out;
+}
+.side-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.side-head b { font-size: 14px; }
+.side-head .x { margin-left: auto; border: 0; background: transparent; color: var(--sub); cursor: pointer; font-size: 14px; }
+.side-preview { display: flex; justify-content: center; padding: 10px 0 14px; }
+.side-sec { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.side-sec-title { font-size: 11px; color: var(--sub); letter-spacing: 1px; margin-bottom: 8px; }
+.side-prompt { background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; font-size: 11px; color: var(--sub); line-height: 1.7; margin-bottom: 10px; }
